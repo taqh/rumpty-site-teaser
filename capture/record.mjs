@@ -26,9 +26,10 @@ const syncAnimations = (page) =>
 
 /**
  * One shot: load `route`, run `setup` (scroll, extra CSS), then advance the clock a frame at a time
- * and capture `frames` frames. `lead` frames run before the first capture.
+ * and capture `frames` frames. `lead` frames run before the first capture. `speed` below 1 records in slow motion
+ * (the page's clock moves `speed` x 1/30 s per frame), so the animation is smooth, not held frames.
  */
-const shot = async (name, { route = '/', frames, lead = 0, setup, step, theme = 'dark', height = 900, jpeg = false, scale = 2, clip }) => {
+const shot = async (name, { route = '/', frames, lead = 0, setup, step, theme = 'dark', height = 900, jpeg = false, scale = 2, clip, speed = 1 }) => {
   if (ONLY.length && !ONLY.includes(name)) return;
   const dir = `${OUT_DIR}/${name}`;
   fs.rmSync(dir, { force: true, recursive: true });
@@ -55,7 +56,7 @@ const shot = async (name, { route = '/', frames, lead = 0, setup, step, theme = 
   await page.evaluate(() => document.fonts.ready);
   await page.addStyleTag({ content: 'nextjs-portal, [data-nextjs-toast] { display: none !important; } ::-webkit-scrollbar { display: none; }' });
   if (setup) await setup(page);
-  const tick = async () => { await page.clock.runFor(1000 / FPS); await syncAnimations(page); };
+  const tick = async () => { await page.clock.runFor((1000 / FPS) * speed); await syncAnimations(page); };
   for (let i = 0; i < lead; i++) await tick();
   for (let i = 0; i < frames; i++) {
     if (step) await step(page, i);
@@ -92,8 +93,8 @@ await shot('products', { frames: 240, height: 1300, jpeg: true, setup: scrollTo(
 // Closer to your users: the latency bars.
 await shot('lagos', { frames: 120, jpeg: true, setup: scrollTo('#lagos', 40) });
 
-// Sun by day, batteries by night: the power mix chart rises and splits.
-await shot('energy', { frames: 200, jpeg: true, setup: scrollTo('#energy', 40) });
+// Sun by day, batteries by night: the power mix chart rises and splits, at 0.4x so it reads slowly.
+await shot('energy', { frames: 170, jpeg: true, setup: scrollTo('#energy', 40), speed: 0.4 });
 
 // The NDPC registration in the footer.
 await shot('footer', { frames: 1, setup: scrollY(100000) });

@@ -10,7 +10,7 @@ const W = 1440;
 const cam = (fx: number, fy: number, scale: number, rx = 28, rz = -9, ry = 0): Camera => ({ fx, fy, rx, ry, rz, scale });
 
 /** Frame counts of each recording in public/rec (capture/record.mjs, 30 fps on the page's own clock). */
-const REC = { energy: 200, hero: 230, lagos: 120, products: 240, terminal: 360 } as const;
+const REC = { energy: 170, hero: 230, lagos: 120, products: 240, terminal: 360 } as const;
 
 /** One frame of a recording: `at` is the recording frame, clamped to what was captured. */
 const Rec = ({ name, at, height, ext = "jpg" }: { name: keyof typeof REC; at: number; height: number; ext?: string }) => {
@@ -96,8 +96,9 @@ const Lagos = () => {
   );
 };
 
-// 5. Sun by day, batteries by night: the power mix rises and splits.
-const ENERGY_FRAMES = 88;
+// 5. Sun by day, batteries by night: the power mix rises and splits, recorded at 0.4x
+// (capture/record.mjs) so it reads slower than on the live site.
+const ENERGY_FRAMES = 150;
 const Energy = () => {
   const f = useCurrentFrame();
   return (
@@ -149,7 +150,7 @@ const SCENES: { c: ComponentType; d: number; cues?: Cue[] }[] = [
   { c: Terminal, d: TERMINAL_FRAMES },
   { c: Products, d: PRODUCTS_FRAMES },
   { c: Lagos, d: LAGOS_FRAMES },
-  { c: Energy, cues: [{ at: 4, sound: "cascade" }], d: ENERGY_FRAMES },
+  { c: Energy, d: ENERGY_FRAMES },
   { c: Ndpc, d: NDPC_FRAMES },
   { c: End, cues: [{ at: REVEAL, sound: "swell" }, { at: REVEAL, sound: "bloom" }], d: 78 },
 ];

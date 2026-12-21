@@ -1,6 +1,6 @@
 # Rumpty site teaser
 
-A launch teaser (23.5 seconds) for the redesigned RumptyCloud marketing site, made with Remotion from real captures of `moonlight-ng/rumpty`. It follows the dashboard teaser (`taqh/rumpty-dashboard-teaser`): the same camera, fades, end card and generated sound.
+A launch teaser (25.6 seconds) for the redesigned RumptyCloud marketing site, made with Remotion from real captures of `moonlight-ng/rumpty`. It follows the dashboard teaser (`taqh/rumpty-dashboard-teaser`): the same camera, fades, end card and generated sound.
 
 ## Render
 
@@ -21,7 +21,7 @@ npm run render        # writes out/rumpty-site-teaser-plain-sound.mp4 and -plain
 2. The hero demo terminal: `rumpty login`, `rumpty vm start warm-jollof`, `rumpty expose`, and the LAGOS-1 panel filling (played at 1.7x).
 3. The building blocks: the product cards run their loops (deploy pipeline, VM boot, queries, buckets, AI inference, Kubernetes).
 4. Closer to your users: the Lagos latency bars.
-5. Sun by day, batteries by night: the power mix chart rises and splits.
+5. Sun by day, batteries by night: the power mix chart rises and splits, recorded at 0.4x so it plays slower than on the live site (`speed` in `capture/record.mjs`).
 6. The NDPC registration badge in the footer.
 7. The logomark and RumptyCloud wordmark.
 
@@ -44,4 +44,4 @@ Settings, all optional, as environment variables (see `capture/config.mjs`):
 
 ## Sound (sound/, src/Sound.tsx)
 
-The same generated sounds as the dashboard teaser (`sound/make.mjs`, `npm run sound`): the warm bed under everything, the shimmer as the sprout grows, the mallet cascade as the power mix rises, and the swell and felt-piano bloom on the logo.
+The same generated sounds as the dashboard teaser (`sound/make.mjs`, `npm run sound`): the warm bed under everything, the shimmer as the sprout grows, and the swell and felt-piano bloom on the logo. The whole mix sits 6 dB under the dashboard teaser's (`MASTER_DB` in `src/Sound.tsx`). The mallet cascade is generated but not used here.

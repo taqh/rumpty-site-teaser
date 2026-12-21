@@ -12,7 +12,9 @@ export interface Cue {
 /** Mix levels in dB. sound/make.mjs writes every file at a -1 dBFS peak. */
 const LEVEL: Record<Sound | "bed", number> = { bed: -11, bloom: -1.5, cascade: -10, swell: -8, think: -12 };
 const CLAMP = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
-const gain = (db: number) => 10 ** (db / 20);
+/** Everything 6 dB under the dashboard teaser's mix, so this one sits quieter. */
+const MASTER_DB = -6;
+const gain = (db: number) => 10 ** ((db + MASTER_DB) / 20);
 
 /**
  * The bed under everything, and each cue on its frame. The bed fades in with the picture,
