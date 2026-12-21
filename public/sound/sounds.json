@@ -1,0 +1,32 @@
+{
+  "bed": {
+    "files": [
+      "bed.wav"
+    ],
+    "hit": 0
+  },
+  "bloom": {
+    "files": [
+      "bloom.wav"
+    ],
+    "hit": 0
+  },
+  "cascade": {
+    "files": [
+      "cascade.wav"
+    ],
+    "hit": 0
+  },
+  "swell": {
+    "files": [
+      "swell.wav"
+    ],
+    "hit": 2.2
+  },
+  "think": {
+    "files": [
+      "think.wav"
+    ],
+    "hit": 0
+  }
+}

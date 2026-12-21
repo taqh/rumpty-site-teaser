@@ -1,0 +1,5 @@
+node_modules/
+out/
+capture/output/
+*.mp4
+.DS_Store

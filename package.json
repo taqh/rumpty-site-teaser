@@ -1,0 +1,22 @@
+{
+  "name": "rumpty-site-teaser",
+  "private": true,
+  "description": "Launch teaser for the redesigned Rumpty Cloud marketing site, made with Remotion from real captures of the site.",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "for cut in plain-sound plain; do remotion render src/index.ts $cut out/rumpty-site-teaser-$cut.mp4 --crf=14 || exit 1; done",
+    "sound": "node sound/make.mjs",
+    "capture": "node capture/record.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.550",
+    "@types/react": "^19.3.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.550",
+    "typescript": "^7.1.2"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.63.0"
+  }
+}
