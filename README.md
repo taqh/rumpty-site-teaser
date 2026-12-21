@@ -4,6 +4,8 @@ A launch teaser (25.6 seconds) for the redesigned RumptyCloud marketing site, ma
 
 ## Render
 
+The captures are committed in `public/rec/`, so rendering needs no recapture. Remotion downloads its own headless browser on first render.
+
 ```bash
 npm install
 npm run studio        # preview and scrub in the browser
@@ -27,11 +29,11 @@ npm run render        # writes out/rumpty-site-teaser-plain-sound.mp4 and -plain
 
 ## The hero heading
 
-The live site types through "for all", "built for developers" and so on. The teaser uses the heading from before that change (commit `b593614`, "The eco friendly cloud for everyone"), with the sprout growing on its own as it does now. This was a local edit to `src/components/home/hero-heading.tsx` for the capture only: drop the `TypedWord` and write "friendly cloud for everyone". The site repo is unchanged.
+The live site types through "for all", "built for developers" and so on. The teaser uses the heading from before that change (commit `b593614`, "The eco friendly cloud for everyone"), with the sprout growing on its own as it does now. This was a local edit to `src/components/home/hero-heading.tsx` for the capture only: drop the `TypedWord` and write "friendly cloud for everyone". It is saved as `capture/hero-heading.patch` (made against `moonlight-ng/rumpty` at `362791c`). The site repo is unchanged.
 
 ## Recapturing (capture/)
 
-1. In `moonlight-ng/rumpty`, make the hero edit above, then `pnpm install && pnpm build && pnpm start -p 3100`.
+1. Clone `moonlight-ng/rumpty`, apply the hero edit (`git apply ../rumpty-site-teaser/capture/hero-heading.patch`), then `pnpm install && pnpm build && pnpm start -p 3100`. Don't commit or push that edit.
 2. `npm run capture` (or `node capture/record.mjs hero terminal` for some shots) writes every shot to `capture/output/<shot>/`. Copy them to `public/rec/` (the footer's single frame goes to `public/rec/footer.png`).
 
 The page runs on a fake clock: Playwright's `page.clock` fakes timers, `requestAnimationFrame` and `performance.now`, and every Web Animation is held at that same time, so each capture is exactly 1/30 s after the last and motion's springs, the typing and the charts play at their real speed. Requests to rumptycloud.com are blocked during capture.

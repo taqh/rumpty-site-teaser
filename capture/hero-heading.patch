@@ -1,0 +1,48 @@
+diff --git a/src/components/home/hero-heading.tsx b/src/components/home/hero-heading.tsx
+index eb2c16f..3bcd2e9 100644
+--- a/src/components/home/hero-heading.tsx
++++ b/src/components/home/hero-heading.tsx
+@@ -11,20 +11,12 @@ import {
+   REVEAL_STAGGER_S,
+   REVEAL_TEXT,
+ } from "@/components/home/reveal-timing";
+-import TypedWord from "@/components/home/typed-word";
+ 
+ const UNDERLINE_DELAY_S =
+   REVEAL_STAGGER_S * 3 + REVEAL_DEMO.durationS - REVEAL_TEXT.durationS;
+ 
+ const UNDERLINE_DURATION_S = 0.65;
+ 
+-const HERO_AUDIENCES = [
+-  "for all",
+-  "built for developers",
+-  "built for AI agents",
+-  "built for builders",
+-];
+-
+ const HeroHeading = () => {
+   const [ready, setReady] = useState(false);
+   const reducedMotion = useReducedMotion();
+@@ -32,7 +24,7 @@ const HeroHeading = () => {
+   return (
+     <Reveal delay={REVEAL_STAGGER_S} onAnimationComplete={() => setReady(true)}>
+       <h1
+-        aria-label={`The eco friendly cloud ${HERO_AUDIENCES[0]}`}
++        aria-label="The eco friendly cloud for everyone"
+         className="font-book font-display text-display-sm md:text-display max-w-200 text-balance"
+       >
+         The{" "}
+@@ -73,12 +65,7 @@ const HeroHeading = () => {
+             />
+           </svg>
+         </span>{" "}
+-        friendly cloud{" "}
+-        <TypedWord
+-          play={ready}
+-          startDelayMs={(UNDERLINE_DELAY_S + UNDERLINE_DURATION_S) * 1000}
+-          words={HERO_AUDIENCES}
+-        />
++        friendly cloud for everyone
+       </h1>
+     </Reveal>
+   );
